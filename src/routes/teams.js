@@ -6,6 +6,7 @@ const authMiddleware = require('../middleware/auth');
 const { validate, teamSchemas } = require('../middleware/validation');
 const uploadService = require('../services/uploadService');
 const { apiRateLimit } = require('../middleware/rateLimit');
+const yandexCloudService = require('../services/yandexCloudService');
 
 router.post('/',
   authMiddleware,
@@ -63,8 +64,8 @@ router.put('/:teamId/scrim-status',
 router.post('/:teamId/avatar',
   authMiddleware,
   apiRateLimit,
-  uploadService.getSingleUploadMiddleware(),
-  uploadService.handleUploadError,
+  yandexCloudService.getSingleUploadMiddleware('avatar', 'team-avatars'),
+  yandexCloudService.handleUploadError,
   teamController.uploadTeamAvatar
 );
 

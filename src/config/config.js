@@ -7,20 +7,24 @@ module.exports = {
   nodeEnv: process.env.NODE_ENV || 'development',
   
   // JWT
-  jwtSecret: process.env.JWT_SECRET || 'your-super-secret-jwt-key-change-in-production',
+  jwtSecret: process.env.JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   
-  // База данных
+  // База данных - используем DATABASE_URL от Railway
   database: {
-    host: process.env.DB_HOST || 'localhost',
-    port: process.env.DB_PORT || 5432,
-    username: process.env.DB_USER || 'postgres',
-    password: process.env.DB_PASSWORD || 'password',
-    database: process.env.DB_NAME || 'dota2_teammate_finder',
+    url: process.env.DATABASE_URL,
+    dialect: 'postgres',
+    dialectOptions: process.env.NODE_ENV === 'production' ? {
+      ssl: {
+        require: true,
+        rejectUnauthorized: false
+      }
+    } : {}
   },
   
-  // Redis
+  // Redis - используем REDIS_URL от Railway
   redis: {
+    url: process.env.REDIS_URL,
     host: process.env.REDIS_HOST || 'localhost',
     port: process.env.REDIS_PORT || 6379,
     password: process.env.REDIS_PASSWORD || null,
@@ -33,18 +37,19 @@ module.exports = {
     uploadPath: process.env.UPLOAD_PATH || 'uploads',
   },
   
-  // Cloudinary (для продакшена)
-  cloudinary: {
-    cloudName: process.env.CLOUDINARY_CLOUD_NAME,
-    apiKey: process.env.CLOUDINARY_API_KEY,
-    apiSecret: process.env.CLOUDINARY_API_SECRET,
+  yandexCloud: {
+    accessKeyId: process.env.YC_ACCESS_KEY_ID,
+    secretAccessKey: process.env.YC_SECRET_ACCESS_KEY,
+    bucket: process.env.YC_BUCKET_NAME,
+    region: process.env.YC_REGION || 'ru-central1',
+    endpoint: process.env.YC_ENDPOINT || 'https://storage.yandexcloud.net'
   },
   
   // Временные интервалы
   timeouts: {
-    playerSearch: 48 * 60 * 60 * 1000, // 2 дня
-    teamSearch: 48 * 60 * 60 * 1000,   // 2 дня
-    scrimSearch: 24 * 60 * 60 * 1000,  // 1 день
-    onlineStatus: 5 * 60 * 1000,       // 5 минут
+    playerSearch: 48 * 60 * 60 * 1000,
+    teamSearch: 48 * 60 * 60 * 1000,
+    scrimSearch: 24 * 60 * 60 * 1000,
+    onlineStatus: 5 * 60 * 1000,
   }
 };

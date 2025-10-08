@@ -4,6 +4,7 @@ const { Op } = require('sequelize');
 const onlineStatusService = require('../services/onlineStatusService');
 const uploadService = require('../services/uploadService');
 const redisClient = require('../config/redis');
+const yandexCloudService = require('../services/yandexCloudService');
 
 class TeamController {
   async createTeam(req, res, next) {
@@ -380,7 +381,7 @@ class TeamController {
       const { teamId } = req.params;
       const captainId = req.user.id;
 
-      const avatarUrl = await uploadService.uploadTeamAvatar(teamId, req.file, captainId);
+      const avatarUrl = await yandexCloudService.uploadTeamAvatar(teamId, req.file, captainId);
 
       res.json({
         message: 'Team avatar uploaded successfully',

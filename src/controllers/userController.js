@@ -4,6 +4,7 @@ const uploadService = require('../services/uploadService');
 const onlineStatusService = require('../services/onlineStatusService');
 const redisClient = require('../config/redis');
 const { Op } = require('sequelize');
+const yandexCloudService = require('../services/yandexCloudService');
 class UserController {
   async getProfile(req, res, next) {
     try {
@@ -185,7 +186,7 @@ class UserController {
         });
       }
 
-      const avatarUrl = await uploadService.uploadUserAvatar(req.user.id, req.file);
+      const avatarUrl = await yandexCloudService.uploadUserAvatar(req.user.id, req.file);
 
       res.json({
         message: 'Avatar uploaded successfully',

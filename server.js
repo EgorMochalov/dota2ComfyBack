@@ -8,6 +8,7 @@ const { sequelize } = require('./src/models');
 const config = require('./src/config/config');
 const errorHandler = require('./src/middleware/errorHandler');
 const redisClient = require('./src/config/redis');
+const yandexCloudService = require('./services/yandexCloudService');
 
 // Импорт маршрутов
 const routes = require('./src/routes');
@@ -132,6 +133,10 @@ const startServer = async () => {
     searchStatusCleanup.start();
     onlineStatusCleanup.start();
     console.log('✅ Background jobs started');
+
+    if (config.nodeEnv === 'production') {
+      await yandexCloudService.testConnection();
+    }
 
     const PORT = config.port;
     server.listen(PORT, () => {

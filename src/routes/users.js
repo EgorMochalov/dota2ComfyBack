@@ -6,6 +6,7 @@ const authMiddleware = require('../middleware/auth');
 const { validate, userSchemas } = require('../middleware/validation');
 const uploadService = require('../services/uploadService');
 const { apiRateLimit } = require('../middleware/rateLimit');
+const yandexCloudService = require('../services/yandexCloudService');
 
 router.get('/profile/:userId',
   apiRateLimit,
@@ -28,8 +29,8 @@ router.put('/search-status',
 router.post('/avatar',
   authMiddleware,
   apiRateLimit,
-  uploadService.getSingleUploadMiddleware(),
-  uploadService.handleUploadError,
+  yandexCloudService.getSingleUploadMiddleware('avatar', 'user-avatars'),
+  yandexCloudService.handleUploadError,
   userController.uploadAvatar
 );
 

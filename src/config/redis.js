@@ -4,13 +4,24 @@ const config = require('./config');
 
 class RedisClient {
   constructor() {
-    this.client = redis.createClient({
-      socket: {
-        host: config.redis.host,
-        port: config.redis.port,
-      },
-      password: config.redis.password,
-    });
+    let redisOptions = {};
+    
+    // Используем REDIS_URL от Railway если доступен
+    if (config.redis.url) {
+      redisOptions = {
+        url: config.redis.url
+      };
+    } else {
+      redisOptions = {
+        socket: {
+          host: config.redis.host,
+          port: config.redis.port,
+        },
+        password: config.redis.password,
+      };
+    }
+
+    this.client = redis.createClient(redisOptions);
 
     this.client.on('error', (err) => {
       console.error('Redis Client Error', err);

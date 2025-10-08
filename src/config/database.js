@@ -1,38 +1,36 @@
 // config/database.js
 require('dotenv').config();
 
-module.exports = {
-  development: {
+const getDatabaseConfig = () => {
+  // Если есть DATABASE_URL (от Railway), используем его
+  if (process.env.DATABASE_URL) {
+    return {
+      url: process.env.DATABASE_URL,
+      dialect: 'postgres',
+      dialectOptions: process.env.NODE_ENV === 'production' ? {
+        ssl: {
+          require: true,
+          rejectUnauthorized: false
+        }
+      } : {},
+      logging: false
+    };
+  }
+
+  // Локальная разработка
+  return {
     username: process.env.DB_USER || 'postgres',
     password: process.env.DB_PASSWORD || 'password',
     database: process.env.DB_NAME || 'dota2_teammate_finder_dev',
     host: process.env.DB_HOST || 'localhost',
     port: process.env.DB_PORT || 5432,
     dialect: 'postgres',
-    logging: console.log,
-  },
-  test: {
-    username: process.env.DB_USER || 'postgres',
-    password: process.env.DB_PASSWORD || 'password',
-    database: process.env.DB_NAME_TEST || 'dota2_teammate_finder_test',
-    host: process.env.DB_HOST || 'localhost',
-    port: process.env.DB_PORT || 5432,
-    dialect: 'postgres',
-    logging: false,
-  },
-  production: {
-    username: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME,
-    host: process.env.DB_HOST,
-    port: process.env.DB_PORT,
-    dialect: 'postgres',
-    logging: false,
-    dialectOptions: {
-      ssl: {
-        require: true,
-        rejectUnauthorized: false
-      }
-    }
-  }
+    logging: process.env.NODE_ENV === 'development' ? console.log : false,
+  };
+};
+
+module.exports = {
+  development: getDatabaseConfig(),
+  test: getDatabaseConfig(),
+  production: getDatabaseConfig()
 };
